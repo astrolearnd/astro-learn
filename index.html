@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astro Learn - Business Learning Center</title>
+<style>
+:root{--n:#0A2A66;--b:#1D4ED8;--s:#38BDF8;--i:#EAF2FF;--t:#0F172A;--m:#5B6B8C;--l:#D5E2F7;--ok:#0E9F6E;--er:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--t);background:#F7FAFF}
+a{color:var(--b);text-decoration:none}h1,h2,h3{line-height:1.2;margin:0 0 .5rem}
+.w{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l)}
+.hd{display:flex;align-items:center;gap:14px;height:62px}
+.br{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--n);font-size:1.15rem}
+.br img,.lg{width:36px;height:36px;border-radius:9px;object-fit:contain}.lg{background:var(--b);color:#fff;display:grid;place-items:center}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav a{padding:8px 11px;border-radius:8px;color:var(--t);font-size:.93rem}nav a:hover,nav a.on{background:var(--i);color:var(--b)}
+#bg{display:none;margin-left:auto;background:none;border:1px solid var(--l);border-radius:8px;padding:6px 11px;font-size:1.2rem}
+.b{background:var(--b);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;display:inline-block}
+.b:hover{background:var(--n)}.b.g{background:#fff;color:var(--b);border:1px solid var(--b)}.b.s{padding:5px 10px;font-size:.85rem}.b.d{background:var(--er)}
+.b.w2{background:#fff;color:var(--n)}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.hero{background:linear-gradient(135deg,var(--n),#12409a 70%,#1d6fd8);color:#fff;padding:64px 0}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.hero h1{font-size:2.6rem;letter-spacing:-.5px}.hero p{color:#CFE0FF;max-width:560px}
+.pv{background:#fff;color:var(--t);border-radius:16px;padding:20px;box-shadow:0 20px 40px #0a2a6655}
+.pr{height:9px;background:var(--l);border-radius:9px;overflow:hidden;margin:5px 0 12px}.pr i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--s))}
+section{padding:42px 0}.alt{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--l);border-radius:12px;padding:18px;color:var(--t);display:block}
+a.card:hover{border-color:var(--b);box-shadow:0 6px 18px #1d4ed822}
+.card p{color:var(--m);margin:.3rem 0;font-size:.93rem}.meta,small{color:var(--m);font-size:.82rem}
+.tag{background:var(--i);color:var(--b);border-radius:20px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.st div{background:var(--i);border-radius:12px;padding:14px}.st b{display:block;font-size:1.7rem;color:var(--n)}
+.an{background:var(--i);border-left:4px solid var(--b);padding:10px 14px;border-radius:8px;margin-bottom:8px}
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid #b9cbe8;border-radius:8px;width:100%;background:#fff}
+.fl input,.fl select{width:auto;flex:1;min-width:150px}input[type=checkbox],input[type=radio]{width:auto}
+label{display:block;margin-bottom:11px;font-weight:600;font-size:.9rem}label input,label select,label textarea{margin-top:4px;font-weight:400}
+.fg{max-height:62vh;overflow:auto;padding-right:4px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--l);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--l);vertical-align:top}th{background:var(--i);color:var(--n)}
+.ph{width:48px;height:48px;border-radius:50%;border:2px dashed #9db8e8;background:var(--i);object-fit:cover;flex:none;display:block}img.ph{border:2px solid var(--b)}.ct{display:flex;gap:12px;align-items:center;margin-top:8px}.act{white-space:nowrap}.act .b{margin-left:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.side{display:grid;grid-template-columns:200px 1fr;gap:22px}.side aside{display:flex;flex-direction:column;gap:3px}
+.side aside a{padding:9px 12px;border-radius:8px;color:var(--t)}.side aside a.on,.side aside a:hover{background:var(--b);color:#fff}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+#m{position:fixed;inset:0;background:#0a1a3acc;display:none;place-items:center;z-index:50;padding:14px}
+#m>div{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+#t{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px}
+#t div{background:var(--n);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 6px 20px #0004}#t .err{background:var(--er)}#t .ok{background:var(--ok)}
+#off{display:none;background:#FEF3C7;color:#78350F;text-align:center;padding:6px;font-size:.88rem}
+.mi{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--l)}
+.dn{color:var(--ok);font-weight:600}.q{margin-bottom:16px}.q label{font-weight:400;margin:4px 0}.good{color:var(--ok)}.bad{color:var(--er)}
+footer{background:var(--n);color:#BFD4FF;padding:30px 0;font-size:.9rem}footer b{color:#fff}
+.demo{background:var(--i);padding:10px 14px;border-radius:10px;font-size:.88rem;margin-top:14px}
+@media(max-width:800px){.hero .w,.side{grid-template-columns:1fr}.hero h1{font-size:2rem}#bg{display:block}
+nav{display:none;position:absolute;top:62px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px;border-bottom:1px solid var(--l)}nav.o{display:flex}.side aside{flex-direction:row;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#pub{display:none;background:#EAF2FF;border-bottom:1px solid var(--l);padding:8px 18px;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.88rem}#pub span:last-child{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script></head><body>
+<div id="off">Anda sedang offline. Konten lokal tetap bisa dibuka, tetapi link eksternal membutuhkan internet.</div>
+<header><div class="w hd"><a class="br" href="#/" id="brand"></a><button id="bg" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('o')">☰</button><nav id="nav"></nav></div></header><div id="pub"></div>
+<main id="app"></main><footer id="ft"></footer><div id="m"><div id="mc"></div></div><div id="t"></div>
+<script>
+const L=localStorage,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Math.random().toString(36).slice(2,9);
+const lk=(t,u)=>({title:t,type:'link',url:u,data:'',id:uid()});
+const SEED={set:{name:'Astro Learn',pvTitle:'My Learning',pvSub:'Contoh tampilan progres',pvItems:'Manajemen SDM|80\nDigital Marketing|40\nBusiness Plan|65',pvFoot:'Learn · Develop · Apply · Improve',tagline:'Business Learning Center',title:'Astro Learn - Business Learning Center',heroTitle:'Belajar Bisnis. Kembangkan Kompetensi. Ciptakan Dampak.',heroText:'Platform pembelajaran dan pelatihan bisnis yang membantu Anda berkembang melalui materi interaktif, studi kasus, dan pembelajaran berbasis praktik.',email:'info@astrolearn.id',phone:'+62 812-0000-0000',address:'Surakarta, Jawa Tengah',profile:'Astro Learn adalah Business Learning Center: pusat pembelajaran digital untuk pelatihan bisnis, manajemen, dan pengembangan kompetensi yang interaktif dan berbasis praktik.',logo:''},
+users:[{id:'peserta',p:'learn123',name:'Peserta Demo',email:'peserta@astrolearn.id',role:'peserta'},{id:'trainer',p:'trainerlearn123',name:'Trainer Demo',email:'trainer@astrolearn.id',role:'trainer'},{id:'admin',p:'admin123',name:'Admin Demo',email:'admin@astrolearn.id',role:'admin'}],
+cats:[{id:'k1',title:'Business & Strategy',desc:'Strategi, perencanaan, dan pengambilan keputusan bisnis.'},{id:'k2',title:'Management & Leadership',desc:'Manajemen, kepemimpinan, dan pengelolaan tim.'},{id:'k3',title:'Process Management',desc:'Pengelolaan pekerjaan, waktu, dan proses kerja yang efektif.'},{id:'k4',title:'Operations & Manufacturing',desc:'Operasional, produksi, kualitas, dan manufaktur.'},{id:'k5',title:'Digital & Technology',desc:'Digitalisasi, data, dan transformasi digital.'},{id:'k6',title:'Analytics & Innovation',desc:'Analisis, pemecahan masalah, dan continuous improvement.'}],
+courses:[
+{id:'c1',title:'Pengantar Manajemen',cat:'Management & Leadership',level:'Pemula',mode:'Online',price:'Gratis',desc:'Fungsi dasar manajemen: perencanaan, pengorganisasian, pengarahan, dan pengendalian.',owner:'trainer',mats:[lk('Bacaan: Manajemen','https://id.wikipedia.org/wiki/Manajemen'),lk('Bacaan: Kepemimpinan','https://id.wikipedia.org/wiki/Kepemimpinan')]},
+{id:'c2',title:'Memulai Bisnis dan Business Model',cat:'Business & Strategy',level:'Pemula',mode:'Online',price:'Gratis',desc:'Dari ide ke model bisnis: kewirausahaan, pasar, dan proposisi nilai.',owner:'trainer',mats:[lk('Bacaan: Kewirausahaan','https://id.wikipedia.org/wiki/Kewirausahaan'),lk('Bacaan: Model bisnis','https://id.wikipedia.org/wiki/Model_bisnis')]},
+{id:'c3',title:'Manajemen Pemasaran Digital',cat:'Digital & Technology',level:'Menengah',mode:'Online',price:'Gratis',desc:'Strategi pemasaran digital untuk UMKM dan bisnis berkembang.',owner:'trainer',mats:[lk('Bacaan: Pemasaran','https://id.wikipedia.org/wiki/Pemasaran')]},
+{id:'c4',title:'Manajemen Operasional dan Kualitas',cat:'Operations & Manufacturing',level:'Menengah',mode:'Offline',price:'Berbayar',desc:'Pengelolaan produksi, kualitas, dan efisiensi proses di lantai kerja.',owner:'admin',mats:[lk('Bacaan: Manajemen operasi','https://id.wikipedia.org/wiki/Manajemen_operasi')]},
+{id:'c5',title:'Problem Solving dan Continuous Improvement',cat:'Analytics & Innovation',level:'Lanjut',mode:'Offline',price:'Berbayar',desc:'Metode analisis akar masalah dan perbaikan berkelanjutan berbasis data.',owner:'admin',mats:[lk('Bacaan: Kaizen','https://id.wikipedia.org/wiki/Kaizen')]}],
+lit:[{id:'l1',title:'Panduan Menyusun Business Plan',desc:'Kerangka dan contoh rencana bisnis.',type:'link',url:'https://id.wikipedia.org/wiki/Rencana_bisnis',data:''},{id:'l2',title:'Dasar Kepemimpinan Tim',desc:'Referensi singkat kepemimpinan.',type:'link',url:'https://id.wikipedia.org/wiki/Kepemimpinan',data:''}],
+quiz:[{id:'z1',title:'Monthly Quiz: Dasar Manajemen',kind:'soal',time:5,url:'',data:'',qs:[{q:'Fungsi manajemen yang berkaitan dengan penetapan tujuan adalah...',o:['Planning','Organizing','Controlling','Staffing'],a:0},{q:'Mengukur hasil dan membandingkan dengan rencana disebut...',o:['Planning','Leading','Controlling','Organizing'],a:2},{q:'Pemimpin yang memotivasi dan mengarahkan tim menjalankan fungsi...',o:['Actuating/Leading','Planning','Controlling','Budgeting'],a:0},{q:'Business Model Canvas terdiri dari berapa blok?',o:['5','7','9','12'],a:2},{q:'SWOT adalah singkatan dari...',o:['Strength, Weakness, Opportunity, Threat','Skill, Work, Output, Time','Strategy, Plan, Order, Task','Sales, Waste, Order, Target'],a:0}]}],
+news:[{id:'n1',title:'Selamat datang di Astro Learn',d:'Mulai belajar dari kelas gratis dan kumpulkan poin di Leaderboard.',on:true},{id:'n2',title:'Monthly Quiz sudah dibuka',d:'Kerjakan quiz bulan ini dan lihat peringkat Anda.',on:true}],
+testi:[{id:'t1',n:'Rina, Peserta Manajemen',t:'Materinya mudah diakses dan progres belajar terlihat jelas.',show:true},{id:'t2',n:'Pak Dimas, Trainer',t:'Saya bisa menambah materi sendiri tanpa bantuan teknis.',show:true}],
+prog:{},res:{},log:[]};
+let D;try{D=JSON.parse(L.blc2)}catch(e){}D=D||JSON.parse(JSON.stringify(SEED));D.set={...SEED.set,...D.set};
+/* ===== Firebase Realtime Database ===== */
+/* Isi konfigurasi standar dari Firebase Console > Project settings > Your apps > Web app */
+const FB={apiKey:'ISI_API_KEY',authDomain:'ISI_PROJECT.firebaseapp.com',databaseURL:'https://ISI_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'ISI_PROJECT',appId:'ISI_APP_ID'};
+const FBON=!/ISI_/.test(FB.apiKey),CONTENT=['set','courses','lit','quiz','news','testi','cats'],J=JSON.stringify;
+const DEV=L.blc2_dev||(L.blc2_dev='dev-'+uid()+uid()+uid());
+let cdb=null;const CS={active:undefined,busy:0};
+const toArr=v=>Array.isArray(v)?v:Object.values(v||{});
+const lim=()=>FBON?5e5:3e6;
+const cj=()=>J(CONTENT.map(k=>D[k])),hs=t=>{let h=0;for(let i=0;i<t.length;i++)h=Math.imul(h,31)+t.charCodeAt(i)|0;return String(h)};
+const isDirty=()=>L.blc2_base!=null&&L.blc2_base!==hs(cj()),mark=()=>{L.blc2_base=hs(cj())};
+const save=()=>{try{L.blc2=J(D)}catch(e){toast('Penyimpanan penuh. Gunakan PDF yang lebih kecil atau gunakan link.','err');return 0}pubBar();return 1};
+/* Firebase membuang array kosong & mengubah array jarang menjadi objek: normalkan lagi */
+function norm(v){const o={};CONTENT.forEach(k=>{if(v[k]==null)return;o[k]=k=='set'?{...SEED.set,...v[k]}:toArr(v[k])});
+if(o.courses)o.courses=o.courses.map(c=>({...c,mats:toArr(c.mats)}));
+if(o.quiz)o.quiz=o.quiz.map(q=>({...q,qs:toArr(q.qs).map(x=>({...x,o:toArr(x.o)}))}));return o}
+/* Pengunjung publik: SATU kali fetch (once), tanpa listener real-time */
+async function cloudInit(){if(!FBON||!window.firebase)return;
+try{if(!firebase.apps.length)firebase.initializeApp(FB);cdb=firebase.database();
+const v=(await cdb.ref('content').once('value')).val();
+if(v){if(isDirty())toast('Draft lokal yang belum dipublish dipertahankan.','err');else{Object.assign(D,norm(v));try{L.blc2=J(D)}catch(e){}mark()}}
+else if(L.blc2_base==null)mark()}
+catch(e){cdb=null;toast('Gagal memuat data dari Firebase. Memakai data lokal.','err')}
+const a=document.activeElement;
+if($('#m').style.display=='grid'||$('#app input[type=radio]')||a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#app').contains(a))chrome();else route()}
+async function refActive(){CS.busy=1;try{CS.active=(await cdb.ref('meta/active_device_id').once('value')).val()}catch(e){CS.active=null}CS.busy=0;pubBar()}
+function pubBar(){const e=$('#pub'),m=me();if(!e)return;if(!m||m.role=='peserta'){e.style.display='none';return}
+e.style.display='flex';if(cdb&&CS.active===undefined&&!CS.busy)refActive();
+const act=CS.active===DEV,adm=m.role=='admin',
+st=!FBON?'○ Firebase belum dikonfigurasi (mode lokal)':!cdb?'○ Firebase tidak terhubung':CS.active===undefined?'… memeriksa perangkat aktif':act?'● Perangkat ini AKTIF untuk publish':CS.active?'○ Perangkat lain yang aktif. Di sini hanya bisa mengedit draft.':'○ Belum ada perangkat aktif';
+e.innerHTML=`<span>${st}${isDirty()?' · <b>Ada perubahan belum dipublish</b>':''} <small>(ID perangkat: ${esc(DEV.slice(-6))})</small></span><span>${cdb&&adm&&!act?'<button class="b s g" onclick="A.claim()">Jadikan perangkat ini aktif</button>':''}${cdb?'<button class="b s g" onclick="A.reload()">Muat ulang dari cloud</button><button class="b s" onclick="A.publish()">Simpan &amp; Publish</button>':''}</span>`}
+/* Publish: hanya jika device_id == active_device_id di database */
+async function fbPublish(){if(!cdb)return toast('Firebase belum terhubung.','err');
+try{const a=(await cdb.ref('meta/active_device_id').once('value')).val();CS.active=a;
+if(!a){pubBar();return toast('Belum ada perangkat aktif. Admin perlu mengaktifkan perangkat ini.','err')}
+if(a!==DEV){pubBar();return toast('Publish ditolak: perangkat ini bukan perangkat aktif.','err')}
+try{L.blc2=J(D)}catch(e){}
+const p={deviceId:DEV,updatedAt:Date.now()};CONTENT.forEach(k=>p[k]=D[k]);
+await cdb.ref('content').set(JSON.parse(J(p)));mark();toast('Berhasil disimpan & dipublish.')}
+catch(e){toast('Gagal publish: '+(e.message||e.code),'err')}pubBar()}
+async function fbClaim(){if(!cdb||me()?.role!='admin')return;
+if(CS.active&&CS.active!==DEV&&!confirm('Perangkat lain sedang aktif. Pindahkan status aktif ke perangkat ini?'))return;
+try{await cdb.ref('meta/active_device_id').set(DEV);CS.active=DEV;toast('Perangkat ini sekarang aktif.')}catch(e){toast('Gagal: '+(e.message||e.code),'err')}pubBar()}
+async function fbReload(){if(!cdb)return;if(isDirty()&&!confirm('Draft lokal yang belum dipublish akan dibuang. Lanjutkan?'))return;
+try{const v=(await cdb.ref('content').once('value')).val();if(!v)return toast('Belum ada data di cloud.','err');Object.assign(D,norm(v));try{L.blc2=J(D)}catch(e){}mark();toast('Data dimuat ulang dari cloud.');route()}catch(e){toast('Gagal memuat: '+(e.message||e.code),'err')}}
+
+const log=m=>{D.log.unshift(new Date().toLocaleString('id-ID')+' - '+m);D.log=D.log.slice(0,8)};
+const me=()=>D.users.find(u=>u.id==L.blc2_s),nm=i=>D.users.find(u=>u.id==i)?.name||i;
+function toast(m,k='ok'){const e=document.createElement('div');e.className=k;e.textContent=m;$('#t').append(e);setTimeout(()=>e.remove(),3200)}
+const modal=h=>{$('#mc').innerHTML=h;$('#m').style.display='grid'},closeM=()=>$('#m').style.display='none';
+$('#m').onclick=e=>{if(e.target.id=='m')closeM()};document.onkeydown=e=>{if(e.key=='Escape')closeM()};
+const rd=f=>new Promise((r,j)=>{const x=new FileReader;x.onload=()=>r(x.result);x.onerror=j;x.readAsDataURL(f)});
+const img=f=>new Promise(async r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,300/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/png'))};i.src=await rd(f)});
+const blob=u=>{const [,b]=u.split(','),a=atob(b),n=new Uint8Array(a.length);for(let i=0;i<a.length;i++)n[i]=a.charCodeAt(i);return URL.createObjectURL(new Blob([n],{type:'application/pdf'}))};
+function openRes(r){if(r.type=='pdf'&&r.data)return window.open(r.data.startsWith('data:')?blob(r.data):r.data,'_blank');if(!navigator.onLine)return toast('Link ini membutuhkan koneksi internet.','err');window.open(r.url,'_blank','noopener')}
+async function res(o,old){const r={type:o.type,url:o.url||'',data:old?.data||''};
+if(o.type=='pdf'){if(o.file){if(o.file.size>lim()){toast('PDF terlalu besar (maks. '+(lim()/1e6)+' MB). Gunakan link.','err');return null}r.data=await rd(o.file)}else if(!r.data&&!r.url){toast('Unggah file PDF atau isi link.','err');return null}}
+else{if(!r.url){toast('Link wajib diisi.','err');return null}r.data=''}return r}
+function form(title,fields,v,ok){modal(`<h3>${title}</h3><div class="fg">`+fields.map(f=>{const id='f_'+f.k,val=v[f.k]??f.d??'';
+const i=f.t=='area'?`<textarea id="${id}" rows="6">${esc(val)}</textarea>`:f.t=='select'?`<select id="${id}">${f.o.map(o=>`<option ${o==val?'selected':''}>${esc(o)}</option>`).join('')}</select>`:f.t=='check'?`<input type="checkbox" id="${id}" ${val?'checked':''}>`:f.t=='file'?`<input type="file" id="${id}" accept="${f.acc||'application/pdf'}">`:`<input id="${id}" value="${esc(val)}" ${f.ph?`placeholder="${esc(f.ph)}"`:''}>`;
+return `<label>${f.l}${i}${f.h?`<small>${f.h}</small>`:''}</label>`}).join('')+`</div><div class="row"><button class="b g" onclick="closeM()">Batal</button><button class="b" id="sv">Simpan</button></div>`);
+$('#sv').onclick=async()=>{const o={};for(const f of fields){const e=$('#f_'+f.k);o[f.k]=f.t=='check'?e.checked:f.t=='file'?e.files[0]:e.value.trim();if(f.req&&!o[f.k])return toast(f.l+' wajib diisi.','err')}if(await ok(o)!==false)closeM()}}
+const RF=[{k:'type',l:'Jenis sumber',t:'select',o:['link','pdf']},{k:'url',l:'Link (untuk jenis link)',ph:'https://...'},{k:'file',l:'File PDF (untuk jenis pdf)',t:'file',h:'Maks. 500 KB bila Firebase aktif (3 MB mode lokal). File besar: pakai link.'}];
+const pts=u=>{const p=D.prog[u]||{};let s=0;D.courses.forEach(c=>{const d=(p[c.id]||[]).filter(m=>c.mats.some(x=>x.id==m)).length;s+=d*10;if(c.mats.length&&d==c.mats.length)s+=50});(D.res[u]||[]).forEach(r=>s+=r.score);return s};
+const cdone=(u,c)=>(D.prog[u]?.[c.id]||[]).filter(m=>c.mats.some(x=>x.id==m)).length;
+const isown=c=>me().role=='admin'||c.owner==me().id;
+/* ===== CRUD config ===== */
+const quizTxt=q=>(q.qs||[]).map(x=>[x.q,...x.o,x.a+1].join('|')).join('\n');
+const CFG={
+users:{t:'Manajemen Pengguna',cols:[['Username',r=>esc(r.id)],['Nama',r=>esc(r.name)],['Email',r=>esc(r.email||'-')],['Role',r=>r.role]],fields:o=>[{k:'u',l:'Username',req:1,d:'',h:o?'Username tidak dapat diubah.':''},{k:'name',l:'Nama',req:1},{k:'email',l:'Email',req:1},{k:'p',l:'Password',req:1},{k:'role',l:'Role',t:'select',o:['peserta','trainer','admin']}],
+ pre:(o,old)=>{if(!old&&D.users.some(x=>x.id==o.u.toLowerCase())){toast('Username sudah dipakai.','err');return null}return{id:old?old.id:o.u.toLowerCase(),email:o.email,name:o.name,p:o.p,role:o.role}},val:r=>({...r,u:r.id})},
+courses:{t:'Manajemen Kursus',rows:()=>D.courses.filter(isown),cols:[['Judul',r=>esc(r.title)],['Kategori',r=>esc(r.cat)],['Level / Mode',r=>r.level+' / '+r.mode],['Materi',r=>r.mats.length],['Pemilik',r=>esc(nm(r.owner))]],
+ fields:()=>[{k:'title',l:'Judul kursus',req:1},{k:'cat',l:'Kategori',t:'select',o:D.cats.map(c=>c.title)},{k:'level',l:'Level',t:'select',o:['Pemula','Menengah','Lanjut']},{k:'mode',l:'Mode',t:'select',o:['Online','Offline']},{k:'price',l:'Biaya',t:'select',o:['Gratis','Berbayar']},{k:'desc',l:'Deskripsi',t:'area'},{k:'foto',l:'Foto trainer (unggah gambar)',t:'file',acc:'image/*',h:'Tampil di lingkaran samping judul pelatihan.'},{k:'rm',l:'Hapus foto saat ini',t:'check'},...(me().role=='admin'?[{k:'owner',l:'Pemilik (username trainer/admin)',t:'select',o:D.users.filter(u=>u.role!='peserta').map(u=>u.id)}]:[])],
+ pre:async(o,old)=>({foto:await ph2(o,old),title:o.title,cat:o.cat,level:o.level,mode:o.mode,price:o.price,desc:o.desc,owner:old?(o.owner||old.owner):(o.owner||me().id),mats:old?old.mats:[]}),x:r=>`<button class="b s g" onclick="A.mats('${r.id}')">Materi</button>`},
+lit:{t:'Manajemen Literasi',cols:[['Judul',r=>esc(r.title)],['Jenis',r=>r.type]],fields:()=>[{k:'title',l:'Judul',req:1},{k:'desc',l:'Deskripsi',t:'area'},...RF],pre:async(o,old)=>{const r=await res(o,old);return r&&{title:o.title,desc:o.desc,...r}}},
+quiz:{t:'Manajemen Quiz & Assessment',cols:[['Judul',r=>esc(r.title)],['Bentuk',r=>r.kind=='soal'?'Soal ('+r.qs.length+')':r.kind],['Waktu',r=>r.time?r.time+' mnt':'-']],
+ fields:()=>[{k:'title',l:'Judul',req:1},{k:'kind',l:'Bentuk',t:'select',o:['soal','link','pdf'],h:'soal = dikerjakan di website. link/pdf = assessment dari sumber luar.'},{k:'time',l:'Batas waktu (menit, 0 = tanpa batas)',d:'0'},{k:'soal',l:'Soal (bentuk soal)',t:'area',h:'Satu baris per soal: Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D|Nomor jawaban benar (1-4)'},...RF],
+ val:r=>({...r,soal:quizTxt(r),type:r.kind=='pdf'?'pdf':'link'}),
+ pre:async(o,old)=>{const q={title:o.title,kind:o.kind,time:+o.time||0,qs:[],url:'',data:''};
+  if(o.kind=='soal'){for(const ln of o.soal.split('\n').filter(x=>x.trim())){const p=ln.split('|').map(x=>x.trim()),a=+p[5];if(p.length!=6||!(a>=1&&a<=4)||p.slice(0,5).some(x=>!x)){toast('Format soal salah: '+ln.slice(0,40),'err');return null}q.qs.push({q:p[0],o:p.slice(1,5),a:a-1})}if(!q.qs.length){toast('Tambahkan minimal satu soal.','err');return null}return q}
+  const r=await res({...o,type:o.kind},old);return r&&{...q,...r}}},
+news:{t:'Slider & Pengumuman',cols:[['Judul',r=>esc(r.title)],['Status',r=>r.on?'Aktif':'Nonaktif']],fields:()=>[{k:'title',l:'Judul',req:1},{k:'d',l:'Isi',t:'area'},{k:'on',l:'Aktif',t:'check',d:true}],pre:o=>({title:o.title,d:o.d,on:o.on})},
+testi:{t:'Testimoni',cols:[['Nama',r=>esc(r.n)],['Testimoni',r=>esc(r.t)],['Tampil',r=>r.show?'Ya':'Tidak']],fields:()=>[{k:'n',l:'Nama & peran',req:1},{k:'t',l:'Testimoni',t:'area',req:1},{k:'show',l:'Tampilkan di beranda',t:'check',d:true}],pre:o=>o},
+cats:{t:'Kategori Pelatihan',cols:[['Kategori',r=>esc(r.title)],['Deskripsi',r=>esc(r.desc)]],fields:()=>[{k:'title',l:'Nama kategori',req:1},{k:'desc',l:'Deskripsi',t:'area'}],pre:o=>({title:o.title,desc:o.desc})}};
+function crud(k){const c=CFG[k],rows=c.rows?c.rows():D[k];return `<div class="bar"><h2>${c.t}</h2><button class="b" onclick="A.add('${k}')">+ Tambah</button></div><div class="tw"><table><tr>${c.cols.map(x=>`<th>${x[0]}`).join('')}<th></tr>${rows.map(r=>`<tr>${c.cols.map(x=>`<td>${x[1](r)}`).join('')}<td class="act">${c.x?c.x(r):''}<button class="b s" onclick="A.edit('${k}','${r.id}')">Ubah</button><button class="b s d" onclick="A.del('${k}','${r.id}')">Hapus</button>`).join('')||'<tr><td colspan=9>Belum ada data.'}</table></div>`}
+const A={
+add(k){const c=CFG[k];form('Tambah',c.fields(0),{},async o=>{const r=await c.pre(o,null);if(!r)return false;r.id=r.id||uid();D[k].push(r);log(c.t+': tambah');if(!save()){D[k].pop();return false}toast('Berhasil menyimpan.');route()})},
+edit(k,id){const c=CFG[k],old=D[k].find(x=>x.id==id);form('Ubah',c.fields(old),c.val?c.val(old):old,async o=>{const r=await c.pre(o,old);if(!r)return false;const bk={...old};Object.assign(old,r);log(c.t+': ubah');if(!save()){Object.assign(old,bk);return false}toast('Berhasil menyimpan.');route()})},
+del(k,id){if(k=='users'&&id==L.blc2_s)return toast('Tidak bisa menghapus akun yang sedang dipakai.','err');if(!confirm('Hapus data ini?'))return;D[k]=D[k].filter(x=>x.id!=id);log(CFG[k].t+': hapus');save();toast('Data dihapus.');route()},
+mats(cid){const c=D.courses.find(x=>x.id==cid);modal(`<h3>Materi: ${esc(c.title)}</h3>${c.mats.map(m=>`<div class="mi"><span>${esc(m.title)} <span class="tag">${m.type}</span></span><button class="b s d" onclick="A.dm('${cid}','${m.id}')">Hapus</button></div>`).join('')||'<p>Belum ada materi.</p>'}<div class="row"><button class="b g" onclick="closeM();route()">Tutup</button><button class="b" onclick="A.am('${cid}')">+ Tambah materi</button></div>`)},
+am(cid){const c=D.courses.find(x=>x.id==cid);form('Tambah materi',[{k:'title',l:'Judul materi',req:1},...RF],{},async o=>{const r=await res(o,null);if(!r)return false;c.mats.push({id:uid(),title:o.title,...r});if(!save()){c.mats.pop();return false}toast('Materi ditambahkan.');setTimeout(()=>A.mats(cid),50)})},
+dm(cid,mid){const c=D.courses.find(x=>x.id==cid);c.mats=c.mats.filter(m=>m.id!=mid);save();A.mats(cid)},
+set(){const s=D.set;form('Pengaturan situs',[{k:'name',l:'Nama website',req:1},{k:'title',l:'Judul website (tab browser)'},{k:'tagline',l:'Tagline'},{k:'heroTitle',l:'Judul halaman depan'},{k:'heroText',l:'Teks halaman depan',t:'area'},{k:'pvTitle',l:'Judul panel di kanan judul'},{k:'pvSub',l:'Subjudul panel'},{k:'pvItems',l:'Isi panel (satu baris per item: Nama|persen)',t:'area',h:'Contoh: Manajemen SDM|80'},{k:'pvFoot',l:'Teks bawah panel'},{k:'email',l:'Email'},{k:'phone',l:'Kontak / telepon'},{k:'address',l:'Alamat'},{k:'profile',l:'Profil / tentang kami',t:'area'},{k:'logo',l:'Logo (unggah gambar)',t:'file',acc:'image/*',h:'PNG/JPG/SVG. Otomatis diperkecil.'},{k:'rm',l:'Hapus logo saat ini',t:'check'}],s,async o=>{Object.assign(s,{pvTitle:o.pvTitle,pvSub:o.pvSub,pvItems:o.pvItems,pvFoot:o.pvFoot,name:o.name,title:o.title,heroTitle:o.heroTitle,heroText:o.heroText,tagline:o.tagline,email:o.email,phone:o.phone,address:o.address,profile:o.profile});if(o.rm)s.logo='';if(o.logo)s.logo=await img(o.logo);log('Pengaturan situs diperbarui');save();toast('Pengaturan tersimpan dan langsung diterapkan.');route()})},
+enr(cid){if(!me())return location.hash='#/login';(D.prog[L.blc2_s]??={})[cid]??=[];save();toast('Anda terdaftar di kursus ini.');route()},
+open(cid,mid){const c=D.courses.find(x=>x.id==cid),m=c.mats.find(x=>x.id==mid);if(me()){const p=(D.prog[L.blc2_s]??={})[cid]??=[];if(!p.includes(mid))p.push(mid);save()}openRes(m);route()},
+opq(id){openRes(D.quiz.find(x=>x.id==id))},
+openl(id){openRes(D.lit.find(x=>x.id==id))},
+login(){const u=D.users.find(x=>x.id==$('#lu').value.trim().toLowerCase()&&x.p==$('#lp').value);if(!u)return toast('Username atau password salah.','err');L.blc2_s=u.id;toast('Selamat datang, '+u.name);location.hash='#/dash'},
+reg(){const n=$('#rn').value.trim(),e=$('#re').value.trim(),u=$('#ru').value.trim().toLowerCase(),p=$('#rp').value;if(!n||!u||p.length<4)return toast('Lengkapi nama, username, dan password (min. 4 karakter).','err');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return toast('Isi email peserta yang valid.','err');if(!/^[a-z0-9_.-]+$/.test(u))return toast('Username hanya boleh huruf, angka, titik, garis bawah, dan strip.','err');if(D.users.some(x=>x.id==u))return toast('Username sudah dipakai.','err');D.users.push({id:u,name:n,email:e,p,role:'peserta'});save();L.blc2_s=u;toast('Pendaftaran berhasil.');location.hash='#/dash'},
+out(){delete L.blc2_s;toast('Anda sudah keluar.');location.hash='#/'},
+sub(id,force){const q=D.quiz.find(x=>x.id==id),ans=q.qs.map((_,i)=>{const e=document.querySelector(`input[name=q${i}]:checked`);return e?+e.value:-1});if(!force&&ans.includes(-1))return toast('Jawab semua soal terlebih dahulu.','err');clearInterval(tm);const ok=ans.filter((a,i)=>a==q.qs[i].a).length,score=Math.round(ok/q.qs.length*100);(D.res[L.blc2_s]=(D.res[L.blc2_s]||[]).filter(r=>r.qid!=id)).push({qid:id,score,ans,date:new Date().toLocaleDateString('id-ID')});save();toast('Quiz berhasil dikumpulkan.');route()},
+retry(id){D.res[L.blc2_s]=(D.res[L.blc2_s]||[]).filter(r=>r.qid!=id);save();route()}};
+/* ===== Views ===== */
+let tm,after;const nf=()=>'<section><div class="w"><h2>Halaman tidak ditemukan</h2><a href="#/">Kembali ke beranda</a></div></section>';
+const ph=c=>c.foto?`<img class="ph" src="${esc(c.foto)}" alt="Foto trainer">`:'<span class="ph" role="img" aria-label="Foto trainer belum diisi"></span>';
+async function ph2(o,old){let f=old?.foto||'';if(o.rm)f='';if(o.foto)f=await img(o.foto);return f}
+const cc=c=>`<a class="card" href="#/c/${c.id}"><span class="tag">${esc(c.cat)}</span><div class="ct">${ph(c)}<h3 style="margin:0">${esc(c.title)}</h3></div><p>${esc(c.desc)}</p><div class="meta">${c.level} · ${c.mode} · ${c.mats.length} materi · ${c.price}</div><small>Instruktur: ${esc(nm(c.owner))} · ${Object.values(D.prog).filter(p=>p[c.id]).length} peserta</small></a>`;
+const lock=r=>{const m=me();return !m?'#/login':(r&&!r.includes(m.role)?'#/dash':'')};
+const V={
+home(){const s=D.set,m=me();return `<div class="hero"><div class="w"><div><h1>${esc(s.heroTitle)}</h1><p>${esc(s.heroText)}</p><p><a class="b w2" href="${m?'#/dash':'#/daftar'}">Mulai Belajar</a> <a class="b g" style="background:none;color:#fff;border-color:#fff" href="#/pelatihan">Jelajahi Program</a></p></div>
+<div class="pv"><b>${esc(s.pvTitle)}</b><small style="display:block;margin-bottom:10px">${esc(s.pvSub)}</small>${(s.pvItems||'').split('\n').filter(x=>x.trim()).map(x=>{const[a,b]=x.split('|'),n=Math.max(0,Math.min(100,+b||0));return esc(a.trim())+'<div class="pr"><i style="width:'+n+'%"></i></div>'}).join('')}<small>${esc(s.pvFoot)}</small></div></div></div>
+<section><div class="w">${D.news.filter(n=>n.on).map(n=>`<div class="an"><b>${esc(n.title)}</b><br>${esc(n.d)}</div>`).join('')}<div class="st"><div><b>${D.courses.length}</b>Kursus</div><div><b>${D.courses.reduce((a,c)=>a+c.mats.length,0)}</b>Materi</div><div><b>${D.users.length}</b>Pengguna</div><div><b>${D.quiz.length}</b>Quiz</div></div></div></section>
+<section class="alt"><div class="w"><h2>Kategori Pelatihan</h2><div class="grid">${D.cats.map(c=>`<a class="card" href="#/pelatihan/${encodeURIComponent(c.title)}"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></a>`).join('')}</div></div></section>
+<section><div class="w"><div class="bar"><h2>Pelatihan Terbaru</h2><a href="#/pelatihan">Lihat semua</a></div><div class="grid">${D.courses.slice(-3).reverse().map(cc).join('')}</div></div></section>
+<section class="alt"><div class="w"><h2>Testimoni</h2><div class="grid">${D.testi.filter(t=>t.show).map(t=>`<div class="card"><p>“${esc(t.t)}”</p><b>${esc(t.n)}</b></div>`).join('')||'<p>Belum ada testimoni.</p>'}</div></div></section>`},
+pelatihan(cat){cat=cat?decodeURIComponent(cat):'';after=()=>{const f=()=>{const q=$('#fq').value.toLowerCase(),a=$('#fc').value,l=$('#fl').value,m=$('#fm').value,p=$('#fp').value;$('#cl').innerHTML=D.courses.filter(c=>(c.title+c.desc).toLowerCase().includes(q)&&(!a||c.cat==a)&&(!l||c.level==l)&&(!m||c.mode==m)&&(!p||c.price==p)).map(cc).join('')||'<p>Tidak ada pelatihan yang cocok. Ubah kata kunci atau filter.</p>'};document.querySelectorAll('.fl input,.fl select').forEach(e=>e.oninput=f);f()};
+const so=(id,t,o)=>`<select id="${id}"><option value="">${t}</option>${o.map(x=>`<option ${x==cat?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+return `<section><div class="w"><h2>Pelatihan</h2><div class="fl"><input id="fq" placeholder="Cari pelatihan..." aria-label="Cari">${so('fc','Semua kategori',D.cats.map(c=>c.title))}${so('fl','Semua level',['Pemula','Menengah','Lanjut'])}${so('fm','Online/Offline',['Online','Offline'])}${so('fp','Gratis/Berbayar',['Gratis','Berbayar'])}</div><div class="grid" id="cl"></div></div></section>`},
+c(id){const c=D.courses.find(x=>x.id==id);if(!c)return nf();const m=me(),p=m&&D.prog[m.id]?.[c.id],d=cdone(L.blc2_s,c),pc=c.mats.length?Math.round(d/c.mats.length*100):0;
+return `<section><div class="w"><a href="#/pelatihan">← Semua pelatihan</a><div class="bar" style="margin-top:10px"><div><span class="tag">${esc(c.cat)}</span><div class="ct">${ph(c)}<h2 style="margin:0">${esc(c.title)}</h2></div><p>${esc(c.desc)}</p><div class="meta">${c.level} · ${c.mode} · ${c.price} · Instruktur: ${esc(nm(c.owner))}</div></div>${p?'':`<button class="b" onclick="A.enr('${c.id}')">Ikuti kursus</button>`}</div>
+${p?`<b>Progres ${pc}%</b><div class="pr"><i style="width:${pc}%"></i></div>`:''}<h3>Materi</h3><div class="card">${c.mats.map(x=>`<div class="mi"><span>${esc(x.title)} <span class="tag">${x.type=='pdf'?'PDF':'Link'}</span> ${p?.includes(x.id)?'<span class="dn">✓ selesai</span>':''}${x.type=='link'?'<br><small>Membutuhkan internet</small>':''}</span><button class="b s" onclick="A.open('${c.id}','${x.id}')">Buka</button></div>`).join('')||'<p>Belum ada materi.</p>'}</div></div></section>`},
+literasi(){return `<section><div class="w"><h2>Literasi</h2><div class="grid">${D.lit.map(l=>`<div class="card"><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p><span class="tag">${l.type=='pdf'?'PDF':'Link'}</span> <button class="b s" onclick="A.openl('${l.id}')">Buka</button></div>`).join('')||'<p>Belum ada konten.</p>'}</div></div></section>`},
+quiz(id){const m=me();if(!id)return `<section><div class="w"><h2>Monthly Quiz & Assessment</h2><div class="grid">${D.quiz.map(q=>{const r=(D.res[L.blc2_s]||[]).find(x=>x.qid==q.id);return `<div class="card"><h3>${esc(q.title)}</h3><p>${q.kind=='soal'?q.qs.length+' soal'+(q.time?' · '+q.time+' menit':''):'Assessment dari '+(q.kind=='pdf'?'file PDF':'link')}</p>${r?`<p class="dn">Nilai Anda: ${r.score}</p>`:''}${q.kind=='soal'?`<a class="b s" href="#/quiz/${q.id}">${r?'Lihat hasil':'Kerjakan'}</a>`:`<button class="b s" onclick="A.opq('${q.id}')">Buka assessment</button>`}</div>`}).join('')||'<p>Belum ada quiz.</p>'}</div></div></section>`;
+const q=D.quiz.find(x=>x.id==id);if(!q||q.kind!='soal')return nf();const r=(D.res[L.blc2_s]||[]).find(x=>x.qid==id);
+if(r)return `<section><div class="w"><a href="#/quiz">← Daftar quiz</a><h2>Hasil: ${esc(q.title)}</h2><div class="st"><div><b>${r.score}</b>Nilai</div><div><b>${r.ans.filter((a,i)=>a==q.qs[i].a).length}/${q.qs.length}</b>Benar</div></div><p class="meta">Dikumpulkan ${r.date}. Quiz hanya dapat dikerjakan sekali.</p>${q.qs.map((x,i)=>`<div class="card q"><b>${i+1}. ${esc(x.q)}</b><p class="${r.ans[i]==x.a?'good':'bad'}">Jawaban Anda: ${r.ans[i]<0?'(kosong)':esc(x.o[r.ans[i]])}</p>${r.ans[i]!=x.a?`<p>Jawaban benar: ${esc(x.o[x.a])}</p>`:''}</div>`).join('')}${m.role!='peserta'?`<button class="b g" onclick="A.retry('${id}')">Ulangi (khusus trainer/admin)</button>`:''}</div></section>`;
+after=()=>{if(q.time>0){let s=q.time*60;tm=setInterval(()=>{s--;const e=$('#tm');if(!e)return clearInterval(tm);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)A.sub(id,1)},1000)}};
+return `<section><div class="w"><a href="#/quiz">← Daftar quiz</a><div class="bar"><h2>${esc(q.title)}</h2>${q.time?`<b>Sisa waktu: <span id="tm">${q.time}:00</span></b>`:''}</div>${q.qs.map((x,i)=>`<div class="card q"><b>${i+1}. ${esc(x.q)}</b>${x.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div>`).join('')}<button class="b" onclick="A.sub('${id}')">Kumpulkan jawaban</button></div></section>`},
+leaderboard(){const rows=D.users.filter(u=>u.role=='peserta').map(u=>{const rs=D.res[u.id]||[];return{u,p:pts(u.id),c:D.courses.filter(c=>c.mats.length&&cdone(u.id,c)==c.mats.length).length,a:rs.length?Math.round(rs.reduce((a,r)=>a+r.score,0)/rs.length):0}}).sort((a,b)=>b.p-a.p);
+return `<section><div class="w"><h2>Leaderboard</h2><p class="meta">Poin = 10 per materi selesai + 50 per kursus selesai + nilai quiz.</p><div class="tw"><table><tr><th>#<th>Nama<th>Kursus selesai<th>Rata-rata quiz<th>Poin</tr>${rows.map((r,i)=>`<tr><td>${i+1}<td>${esc(r.u.name)}<td>${r.c}<td>${r.a}<td><b>${r.p}</b>`).join('')}</table></div></div></section>`},
+tentang(){const s=D.set;return `<section><div class="w"><h2>Tentang Kami</h2><div class="card"><p style="color:var(--t)">${esc(s.profile)}</p><p>Email: ${esc(s.email)}<br>Kontak: ${esc(s.phone)}<br>Alamat: ${esc(s.address)}</p></div></div></section>`},
+login(){return `<section><div class="w" style="max-width:420px"><h2>Masuk</h2><div class="card"><label>Username<input id="lu" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')A.login()"></label><button class="b" onclick="A.login()">Masuk</button> <a href="#/daftar">Belum punya akun?</a></div></div></section>`},
+daftar(){return `<section><div class="w" style="max-width:420px"><h2>Daftar</h2><div class="card"><label>Nama<input id="rn"></label><label>Email peserta<input id="re" type="email" autocomplete="email"></label><label>Username<input id="ru"></label><label>Password<input id="rp" type="password"></label><button class="b" onclick="A.reg()">Daftar</button></div><p class="meta">Prototype: data hanya tersimpan di browser ini dan bukan sistem login yang aman.</p></div></section>`},
+dash(){const m=me(),u=m.id;let h=`<section><div class="w"><h2>Halo, ${esc(m.name)}</h2>`;
+if(m.role=='peserta'){const en=D.courses.filter(c=>D.prog[u]?.[c.id]),dn=en.filter(c=>c.mats.length&&cdone(u,c)==c.mats.length),rs=D.res[u]||[];
+h+=`<div class="st"><div><b>${en.length}</b>Kursus diikuti</div><div><b>${dn.length}</b>Selesai</div><div><b>${pts(u)}</b>Total poin</div><div><b>${rs.length}/${D.quiz.filter(q=>q.kind=='soal').length}</b>Quiz dikerjakan</div></div><p><a class="b" href="#/pelatihan">Cari pelatihan</a> <a class="b g" href="#/quiz">Kerjakan quiz</a> <a class="b g" href="#/leaderboard">Leaderboard</a></p><h3>Kursus yang diikuti</h3><div class="grid">${en.map(c=>`<a class="card" href="#/c/${c.id}"><b>${esc(c.title)}</b><div class="pr"><i style="width:${c.mats.length?cdone(u,c)/c.mats.length*100:0}%"></i></div><button class="b s">Lanjutkan belajar</button></a>`).join('')||'<p>Anda belum mengikuti kursus.</p>'}</div><h3 style="margin-top:22px">Rekomendasi</h3><div class="grid">${D.courses.filter(c=>!en.includes(c)).slice(0,3).map(cc).join('')}</div>`}
+else if(m.role=='trainer'){const o=D.courses.filter(c=>c.owner==u);h+=`<div class="st"><div><b>${o.length}</b>Kursus dibuat</div><div><b>${o.reduce((a,c)=>a+c.mats.length,0)}</b>Materi</div><div><b>${new Set(Object.entries(D.prog).filter(([k,p])=>o.some(c=>p[c.id])).map(x=>x[0])).size}</b>Peserta</div></div><p><a class="b" href="#/kelola">Kelola kursus & materi</a></p>`}
+else{h+=`<div class="st"><div><b>${D.users.length}</b>Pengguna</div><div><b>${D.users.filter(x=>x.role=='peserta').length}</b>Peserta</div><div><b>${D.users.filter(x=>x.role=='trainer').length}</b>Trainer</div><div><b>${D.courses.length}</b>Kursus</div><div><b>${D.courses.reduce((a,c)=>a+c.mats.length,0)}</b>Materi</div><div><b>${D.lit.length}</b>Literasi</div><div><b>${D.quiz.length}</b>Quiz</div></div><h3 style="margin-top:20px">Aksi cepat</h3><p>${AT.map(t=>`<a class="b g s" href="#/admin/${t[0]}">${t[1]}</a>`).join(' ')}</p><h3>Aktivitas terbaru</h3><div class="card">${D.log.map(x=>`<div class="mi">${esc(x)}</div>`).join('')||'Belum ada aktivitas.'}</div>`}
+return h+'</div></section>'},
+kelola(){return `<section><div class="w">${crud('courses')}<p class="meta">Trainer hanya dapat mengelola kursus miliknya. Klik Materi untuk menambah link atau PDF.</p></div></section>`},
+admin(t='users'){const s=D.set;return `<section><div class="w side"><aside>${AT.map(x=>`<a href="#/admin/${x[0]}" class="${x[0]==t?'on':''}">${x[1]}</a>`).join('')}</aside><div>${t=='set'?`<div class="bar"><h2>Pengaturan Situs</h2><button class="b" onclick="A.set()">Ubah pengaturan</button></div><div class="card"><div class="mi"><span>Logo</span>${s.logo?`<img src="${s.logo}" alt="Logo" height="48">`:'(belum ada)'}</div>${[['Nama website',s.name],['Judul website',s.title],['Judul halaman depan',s.heroTitle],['Teks halaman depan',s.heroText],['Tagline',s.tagline],['Email',s.email],['Kontak',s.phone],['Alamat',s.address],['Profil',s.profile]].map(x=>`<div class="mi"><span>${x[0]}</span><span style="text-align:right">${esc(x[1])}</span></div>`).join('')}</div>`:CFG[t]?crud(t):nf()}</div></div></section>`}};
+const AT=[['users','Pengguna'],['courses','Kursus & Materi'],['cats','Kategori'],['lit','Literasi'],['quiz','Quiz & Assessment'],['news','Slider/Pengumuman'],['testi','Testimoni'],['set','Pengaturan Situs']];
+function chrome(){const s=D.set,m=me(),p=(location.hash.slice(2).split('/')[0])||'';
+$('#brand').innerHTML=(s.logo?`<img src="${s.logo}" alt="">`:`<span class="lg">${esc(s.name[0]||'A')}</span>`)+esc(s.name);document.title=s.title||s.name;
+let f=document.querySelector('link[rel=icon]');if(!f){f=document.createElement('link');f.rel='icon';document.head.append(f)}f.href=s.logo||'data:,';
+const l=[['','Beranda'],['pelatihan','Pelatihan'],['literasi','Literasi'],['quiz','Monthly Quiz'],['leaderboard','Leaderboard'],['tentang','Tentang'],...(m?[['dash','Dashboard'],...(m.role=='trainer'?[['kelola','Kelola Kursus']]:[]),...(m.role=='admin'?[['admin','Admin']]:[])]:[])];
+$('#nav').innerHTML=l.map(x=>`<a href="#/${x[0]}" class="${x[0]==p?'on':''}">${x[1]}</a>`).join('')+(m?`<a href="#/" onclick="A.out()">Keluar (${esc(m.id)})</a>`:'<a href="#/login">Masuk</a><a class="b" href="#/daftar" style="color:#fff">Daftar</a>');$('#nav').classList.remove('o');
+$('#ft').innerHTML=`<div class="w"><b>${esc(s.name)}</b> - ${esc(s.tagline)}<br>${cdb?'● Terhubung ke Firebase (data dimuat 1x saat halaman dibuka)':'○ Mode lokal: data hanya tersimpan di browser ini'}<br>${esc(s.email)} · ${esc(s.phone)} · ${esc(s.address)}</div>`;pubBar()}
+function route(){clearInterval(tm);after=null;const [p='',a,b]=location.hash.slice(2).split('/'),m=me();let g='';
+if(['dash','quiz'].includes(p)&&a&&!m||p=='dash'&&!m)g='#/login';if(p=='kelola'&&!['trainer','admin'].includes(m?.role))g=m?'#/dash':'#/login';if(p=='admin'&&m?.role!='admin')g=m?'#/dash':'#/login';
+if(g&&location.hash!=g)return location.hash=g;
+if(L.blc2_s&&!m)delete L.blc2_s;chrome();const v=p||'home',fn=V[v];$('#app').innerHTML=fn?fn(a,b):nf();after&&after()}
+window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const on=()=>$('#off').style.display=navigator.onLine?'none':'block';addEventListener('online',on);addEventListener('offline',on);on();Object.assign(A,{publish:fbPublish,claim:fbClaim,reload:fbReload});route();cloudInit();
+</script></body></html>
